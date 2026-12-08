@@ -13,6 +13,7 @@ React (Vite) landing page for HEX General Contractors bathroom remodeling ads, b
 - **All copy, phone number and image paths:** `src/content.js`
 - **Sections:** `src/components/Sections.jsx`
 - **Quote popup (5 steps + thank you):** `src/components/QuoteModal.jsx`
+- **`/lp-2` step form (3 steps: project type photo cards, project details, contact info):** `src/components/Lp2.jsx`, copy and cards in `lp2` in `src/content.js`, photos in `public/images/lp2/`
 - **Photos:** `public/images/` (file names are listed in `src/content.js`)
 
 ## Leads
@@ -23,7 +24,7 @@ Bathroom Designer submissions (`source` `Bathroom Designer`) go to `DESIGNER_WEB
 when that variable is set, and otherwise to the designer GoHighLevel webhook in `api/lead.js`.
 
 Payload includes the form fields plus `first_name`, `last_name`, `full_name`, `phone` (digits),
-`phone_e164`, `postal_code`, `project_type`, and `submitted_at`. These tracking keys are always
+`phone_e164`, `postal_code`, `project_type`, and `submitted_at`. `/lp-2` leads also carry `project_details` and use `source` `Bathroom landing page LP-2`. These tracking keys are always
 present (empty string when unknown): `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`,
 `utm_content`, `utm_id`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid`, `ttclid`, `fbp`, `fbc`,
 `landing_page`, and `referrer`.

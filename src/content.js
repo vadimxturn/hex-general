@@ -248,3 +248,18 @@ export const quiz = {
   ],
   timelines: ['ASAP', '1-3 months', '3-6 months', 'Just researching'],
 };
+
+// /lp-2: form-first page with photo cards for the project type.
+export const lp2 = {
+  rating: '5.0 on Google from 62 reviews',
+  title: 'Get Your Free Bathroom Remodel Estimate',
+  sub: 'Answer a few quick questions. It takes about 60 seconds.',
+  projectTypes: [
+    { value: 'Full Bathroom Remodel', desc: 'Update the entire bathroom, including the shower, tub, vanity, flooring, lighting, and fixtures.', img: img('lp2/full-remodel.webp') },
+    { value: 'Shower Remodel', desc: 'Replace an outdated shower with new tile, glass doors, fixtures, niches, and built-in seating.', img: img('lp2/shower-remodel.webp') },
+    { value: 'Tub-to-Shower Conversion', desc: 'Replace an existing bathtub with a spacious walk-in shower.', img: img('lp2/tub-to-shower.webp') },
+    { value: 'Bathtub Replacement', desc: 'Upgrade to a new soaking tub, freestanding tub, or traditional built-in bathtub.', img: img('lp2/bathtub.webp') },
+    { value: 'Cosmetic Bathroom Refresh', desc: 'Keep the existing layout and update the vanity, countertops, paint, lighting, mirrors, and hardware.', img: img('lp2/cosmetic.webp') },
+    { value: 'Accessible Bathroom Remodel', desc: 'Improve ease of use with a curbless shower, grab bars, wider access, and slip-resistant flooring.', img: img('lp2/accessible.webp') },
+  ],
+};
