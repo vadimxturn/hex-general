@@ -3,13 +3,20 @@
 // Quote-form leads use LEAD_WEBHOOK_URL, or DEFAULT_WEBHOOK when that is unset.
 // Bathroom Designer leads (source "Bathroom Designer") use DESIGNER_WEBHOOK_URL,
 // or DEFAULT_DESIGNER_WEBHOOK when that is unset.
+// /lp-2 step-form leads (source "Bathroom landing page LP-2") use LP2_WEBHOOK_URL,
+// or DEFAULT_LP2_WEBHOOK when that is unset.
 
 const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/30c81703-1df3-48b7-befb-252eedbf2f59';
 const DEFAULT_DESIGNER_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/91e64c89-5f0b-4abf-9053-9f2f2ed77034';
+const DEFAULT_LP2_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/c959f079-8475-4efa-b726-645eeba1193b';
+export const LP2_SOURCE = 'Bathroom landing page LP-2';
 
 export function webhookFor(payload) {
   if (payload && payload.source === 'Bathroom Designer') {
     return process.env.DESIGNER_WEBHOOK_URL || DEFAULT_DESIGNER_WEBHOOK;
+  }
+  if (payload && payload.source === LP2_SOURCE) {
+    return process.env.LP2_WEBHOOK_URL || DEFAULT_LP2_WEBHOOK;
   }
   return process.env.LEAD_WEBHOOK_URL || DEFAULT_WEBHOOK;
 }

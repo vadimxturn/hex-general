@@ -7,7 +7,10 @@ import handler, { webhookFor } from '../api/lead.js';
 const QUOTE_DEFAULT = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/30c81703-1df3-48b7-befb-252eedbf2f59';
 const DESIGNER_DEFAULT = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/91e64c89-5f0b-4abf-9053-9f2f2ed77034';
 
+const LP2_DEFAULT = 'https://services.leadconnectorhq.com/hooks/1sTgLh3ok877p3MU8Rzl/webhook-trigger/c959f079-8475-4efa-b726-645eeba1193b';
+
 const saved = {
+  LP2_WEBHOOK_URL: process.env.LP2_WEBHOOK_URL,
   LEAD_WEBHOOK_URL: process.env.LEAD_WEBHOOK_URL,
   DESIGNER_WEBHOOK_URL: process.env.DESIGNER_WEBHOOK_URL,
 };
@@ -70,6 +73,16 @@ try {
   assert.equal(webhookFor({ source: 'Bathroom landing page' }), QUOTE_DEFAULT);
   assert.equal(webhookFor({ source: 'Bathroom Designer' }), DESIGNER_DEFAULT);
   assert.equal(webhookFor({ source: '' }), QUOTE_DEFAULT);
+  delete process.env.LP2_WEBHOOK_URL;
+  assert.equal(webhookFor({ source: 'Bathroom landing page LP-2' }), LP2_DEFAULT);
+  // An LP-2 lead must not follow the main quote-form override.
+  process.env.LEAD_WEBHOOK_URL = 'http://127.0.0.1:1/x';
+  assert.equal(webhookFor({ source: 'Bathroom landing page LP-2' }), LP2_DEFAULT);
+  process.env.LP2_WEBHOOK_URL = 'http://127.0.0.1:2/lp2';
+  assert.equal(webhookFor({ source: 'Bathroom landing page LP-2' }), 'http://127.0.0.1:2/lp2');
+  if (saved.LP2_WEBHOOK_URL === undefined) delete process.env.LP2_WEBHOOK_URL;
+  else process.env.LP2_WEBHOOK_URL = saved.LP2_WEBHOOK_URL;
+  delete process.env.LEAD_WEBHOOK_URL;
 
   process.env.LEAD_WEBHOOK_URL = quoteUrl;
   process.env.DESIGNER_WEBHOOK_URL = designerUrl;

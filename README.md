@@ -22,6 +22,8 @@ The quote popup POSTs to `/api/lead`, which forwards the lead to `LEAD_WEBHOOK_U
 when that variable is set, and otherwise to the quote-form GoHighLevel webhook in `api/lead.js`.
 Bathroom Designer submissions (`source` `Bathroom Designer`) go to `DESIGNER_WEBHOOK_URL`
 when that variable is set, and otherwise to the designer GoHighLevel webhook in `api/lead.js`.
+`/lp-2` submissions (`source` `Bathroom landing page LP-2`) go to `LP2_WEBHOOK_URL`
+when that variable is set, and otherwise to the LP-2 GoHighLevel webhook in `api/lead.js`.
 
 Payload includes the form fields plus `first_name`, `last_name`, `full_name`, `phone` (digits),
 `phone_e164`, `postal_code`, `project_type`, and `submitted_at`. `/lp-2` leads also carry `project_details` and use `source` `Bathroom landing page LP-2`. These tracking keys are always
