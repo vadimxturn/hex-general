@@ -14,6 +14,7 @@ React (Vite) landing page for HEX General Contractors bathroom remodeling ads, b
 - **Sections:** `src/components/Sections.jsx`
 - **Quote popup (5 steps + thank you):** `src/components/QuoteModal.jsx`
 - **`/lp-2` step form (3 steps: project type photo cards, project details, contact info):** `src/components/Lp2.jsx`, copy and cards in `lp2` in `src/content.js`, photos in `public/images/lp2/`
+- **`/calculator` bathroom price calculator (5 questions, contact info unlocks the price range):** `src/components/Calculator.jsx`; every price and question option is in `src/calculatorPricing.js`. Leads go to the main quote webhook with source `Bathroom price calculator` plus `estimate_low`, `estimate_high`, `estimate_range`, `bathroom_size`, `finish_level`, `layout`
 - **Photos:** `public/images/` (file names are listed in `src/content.js`)
 
 ## Leads
