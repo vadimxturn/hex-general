@@ -113,7 +113,7 @@ function Calculator() {
     if (lastName.length < 2) return setError('Please enter your last name.');
     if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) return setError('Please enter a valid email address.');
     if (digits.length !== 10) return setError('Please enter a 10-digit phone number.');
-    if (!isRealUsPhone(digits)) return setError('Please enter a real mobile number so we can text you your price.');
+    if (!isRealUsPhone(digits)) return setError('Please enter a real mobile number so we can reach you.');
     if (!/^\d{5}$/.test(data.zip.trim())) return setError('Please enter your 5-digit ZIP code.');
 
     const range = estimate(data);
@@ -253,7 +253,7 @@ function Calculator() {
       {step === 6 && (
         <form className="lp2-step lp2-narrow" onSubmit={submit} noValidate>
           <h2 className="lp2-q">Your price is ready. Where should we send it?</h2>
-          <p className="lp2-hint">Enter your info to see your estimate. We will also text you a copy.</p>
+          <p className="lp2-hint">Enter your info to see your estimate instantly.</p>
           <div className="name-row">
             <label className="field">
               <span>First name</span>
