@@ -7,7 +7,7 @@ import BathroomDesigner from './components/BathroomDesigner.jsx';
 import QuoteModal from './components/QuoteModal.jsx';
 import ThankYou from './components/ThankYou.jsx';
 import Lp2Page from './components/Lp2.jsx';
-import CalculatorPage from './components/Calculator.jsx';
+import CalculatorPage, { CalculatorThankYou } from './components/Calculator.jsx';
 import { useMotion } from './useMotion.js';
 
 export default function App() {
@@ -16,6 +16,7 @@ export default function App() {
   if (path === '/thank-you') return <ThankYou />;
   if (path === '/lp-2') return <Lp2Page />;
   if (path === '/calculator') return <CalculatorPage />;
+  if (path === '/calculator/thank-you') return <CalculatorThankYou />;
   return <LandingPage />;
 }
 

@@ -1194,3 +1194,21 @@ ul { list-style: none; margin: 0; padding: 0; }
   .plan-tile .photo-tile__body { padding: 10px 12px 12px; }
   .plan-tile .photo-tile__body small { display: block; font-size: 12.5px; line-height: 1.35; }
 }
+
+/* Calculator: locked price teaser on the contact step */
+.calc-locked {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  background: #eef5fc; border: 1.5px dashed #9fc3e6; border-radius: 14px; padding: 16px 14px; margin: -8px 0 22px;
+}
+.calc-locked__price { font-size: 30px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; filter: blur(0.5px); }
+.calc-locked__price small { font-size: 16px; font-weight: 400; color: var(--text); }
+.calc-locked__for { font-size: 13px; color: var(--text); }
+/* Calculator thank-you: next steps */
+.calc-steps { text-align: left; max-width: 620px; margin: 28px auto 0; }
+.calc-steps h3 { font-size: 20px; margin-bottom: 12px; color: var(--ink); text-align: center; }
+.calc-steps ol { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.calc-steps li { display: flex; gap: 14px; align-items: flex-start; border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.calc-steps b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #eef5fc; color: var(--navy); display: grid; place-items: center; font-size: 14px; }
+.calc-steps span { font-size: 14px; line-height: 1.5; color: var(--text); }
+.calc-steps strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+@media (max-width: 768px) { .calc-locked__price { font-size: 24px; } }
