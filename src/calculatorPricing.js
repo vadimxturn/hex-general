@@ -18,11 +18,11 @@ export const ROUND_TO = 500;
 export const MIN_PRICE = 5000;
 
 export const PROJECTS = [
-  { value: 'Full Bathroom Remodel', desc: 'Replace everything: shower or tub, vanity, toilet, floor, lights and paint.', img: '/images/lp2/full-remodel.webp', low: 21000, high: 28000, sizeWeight: 1 },
-  { value: 'Tub-to-Shower Conversion', desc: 'Replace your tub with a walk-in shower. Grab bars and a seat available. The rest of the bathroom stays.', img: '/images/lp2/tub-to-shower.webp', low: 13500, high: 18000, sizeWeight: 0.4 },
-  { value: 'Shower Remodel', desc: 'Replace the shower you have now: new tile, glass door and fixtures. The rest of the bathroom stays.', img: '/images/lp2/shower-remodel.webp', low: 13000, high: 18000, sizeWeight: 0.5 },
-  { value: 'Accessible Bathroom Remodel', desc: 'Full remodel for easier access: step-free shower, grab bars and slip-resistant floor.', img: '/images/lp2/accessible.webp', low: 24000, high: 33000, sizeWeight: 0.8 },
-  { value: 'Cosmetic Bathroom Refresh', desc: 'Keep your shower and tub. New vanity, countertop, paint and lights.', img: '/images/lp2/cosmetic.webp', low: 8000, high: 13000, sizeWeight: 0.8, skipLayout: true },
+  { value: 'Full Bathroom Remodel', desc: 'Replace everything: shower or tub, vanity, toilet, floor, lights and paint.', img: '/images/calculator/full-remodel.webp', low: 21000, high: 28000, sizeWeight: 1 },
+  { value: 'Tub-to-Shower Conversion', desc: 'Replace your tub with a walk-in shower. Grab bars and a seat available. The rest of the bathroom stays.', img: '/images/calculator/tub-to-shower.webp', low: 13500, high: 18000, sizeWeight: 0.4 },
+  { value: 'Shower Remodel', desc: 'Replace the shower you have now: new tile, glass door and fixtures. The rest of the bathroom stays.', img: '/images/calculator/shower-remodel.webp', low: 13000, high: 18000, sizeWeight: 0.5 },
+  { value: 'Accessible Bathroom Remodel', desc: 'Full remodel for easier access: step-free shower, grab bars and slip-resistant floor.', img: '/images/calculator/accessible.webp', low: 24000, high: 33000, sizeWeight: 0.8 },
+  { value: 'Cosmetic Bathroom Refresh', desc: 'Keep your shower and tub. New vanity, countertop, paint and lights.', img: '/images/calculator/cosmetic.webp', low: 8000, high: 13000, sizeWeight: 0.8, skipLayout: true },
 ];
 
 export const SIZES = [
