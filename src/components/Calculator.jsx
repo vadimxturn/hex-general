@@ -205,7 +205,7 @@ function Calculator() {
         <div className="lp2-step">
           <h2 className="lp2-q">What kind of bathroom project is it?</h2>
           <p className="lp2-hint">Pick the closest match.</p>
-          <div className="photo-grid">
+          <div className="photo-grid photo-grid--calc">
             {PROJECTS.map((p) => {
               const active = data.project === p.value;
               return (
