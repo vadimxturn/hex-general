@@ -1198,7 +1198,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Calculator: locked price teaser on the contact step */
 .calc-locked {
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
-  background: #eef5fc; border: 1.5px dashed #9fc3e6; border-radius: 14px; padding: 16px 14px; margin: -8px 0 22px;
+  background: #eef5fc; border: 1.5px dashed #9fc3e6; border-radius: 14px; padding: 16px 14px; margin: 0 0 22px;
 }
 .calc-locked__price { font-size: 30px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; filter: blur(0.5px); }
 .calc-locked__price small { font-size: 16px; font-weight: 400; color: var(--text); }
@@ -1214,3 +1214,5 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 768px) { .calc-locked__price { font-size: 24px; } }
 .calc-ty-call { margin-top: 24px; }
 .calc-steps li { align-items: center; }
+.calc .lp2-q { margin-bottom: 22px; }
+@media (max-width: 768px) { .calc .lp2-q { margin-bottom: 16px; } }
