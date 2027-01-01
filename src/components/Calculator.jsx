@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Icon, { Stars } from './Icon.jsx';
 import { lp2, IMAGES, LICENSE, PHONE_DISPLAY, PHONE_TEL, PRIVACY_URL, TERMS_URL } from '../content.js';
 import { CLICK_KEYS, getAttribution } from '../lib/attribution.js';
-import { PROJECTS, SIZES, FINISHES, LAYOUTS, TIMELINES, INCLUDED, estimate, money } from '../calculatorPricing.js';
+import { PROJECTS, SIZES, FINISHES, LAYOUTS, SAME_LAYOUT, TIMELINES, INCLUDED, estimate, money } from '../calculatorPricing.js';
 
 // /calculator: bathroom remodel price calculator for Sacramento homeowners.
 // 5 quick taps, then contact info unlocks the price range (lead is sent first).
@@ -101,8 +101,15 @@ function Calculator() {
     setStep(s);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const back = () => go(Math.max(1, step - 1));
-  const pick = (k) => (v) => { set(k, v); setTimeout(() => go(step + 1), 220); };
+  const skipsLayout = !!PROJECTS.find((p) => p.value === data.project)?.skipLayout;
+  const back = () => go(step === 5 && skipsLayout ? 3 : Math.max(1, step - 1));
+  const pick = (k) => (v) => {
+    set(k, v);
+    let next = step + 1;
+    // Cosmetic refresh keeps the layout: skip "Will anything move?" and add $0.
+    if (k === 'finish' && skipsLayout) { set('layout', SAME_LAYOUT); next = 5; }
+    setTimeout(() => go(next), 220);
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -165,7 +172,7 @@ function Calculator() {
       <div className="lp2-card calc-result">
         <p className="calc-result__label"><Icon name="check" size={14} stroke={3} />Your estimated price, {data.firstName.trim()}</p>
         <p className="calc-result__price">{money(result.low)} <span>to</span> {money(result.high)}</p>
-        <p className="calc-result__for">{data.project} · {data.size} · {data.finish} finishes · {data.layout === 'Move things around' ? 'layout changes' : 'same layout'}</p>
+        <p className="calc-result__for">{data.project} · {data.size} · {data.finish} finishes · {data.layout === 'Move walls or make it bigger' ? 'walls moved' : data.layout === 'Move things around' ? 'layout changes' : 'same layout'}</p>
         <div className="calc-result__grid">
           <div>
             <h3>What this price includes</h3>
@@ -198,7 +205,7 @@ function Calculator() {
         <div className="lp2-step">
           <h2 className="lp2-q">What kind of bathroom project is it?</h2>
           <p className="lp2-hint">Pick the closest match.</p>
-          <div className="photo-grid">
+          <div className="photo-grid photo-grid--calc">
             {PROJECTS.map((p) => {
               const active = data.project === p.value;
               return (
