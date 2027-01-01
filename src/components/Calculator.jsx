@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Icon, { Stars } from './Icon.jsx';
 import { lp2, IMAGES, LICENSE, PHONE_DISPLAY, PHONE_TEL, PRIVACY_URL, TERMS_URL } from '../content.js';
 import { CLICK_KEYS, getAttribution } from '../lib/attribution.js';
-import { PROJECTS, SIZES, FINISHES, LAYOUTS, SAME_LAYOUT, TIMELINES, INCLUDED, estimate, money } from '../calculatorPricing.js';
+import { PROJECTS, SIZES, FINISHES, LAYOUTS, SAME_LAYOUT, TIMELINES, estimate, money } from '../calculatorPricing.js';
 
 // /calculator: bathroom remodel price calculator for Sacramento homeowners.
 // 5 quick taps, then contact info unlocks the price range (lead is sent first).
@@ -70,9 +70,7 @@ export default function CalculatorPage() {
   return (
     <Shell>
       <div className="calc-intro">
-        <p className="calc-kicker">Sacramento Bathroom Remodel Calculator</p>
         <h1 className="calc-title">Get a Bathroom Remodel Price in <span>60 Seconds</span></h1>
-        <p className="calc-sub">Answer 5 quick questions and see what a remodel like yours costs in the Sacramento area. Free, no obligation.</p>
       </div>
       <Calculator />
     </Shell>
@@ -111,37 +109,23 @@ export function CalculatorThankYou() {
   return (
     <Shell>
       <div className="lp2-card calc-result">
-        <p className="calc-result__label"><Icon name="check" size={14} stroke={3} />{r ? `Thanks, ${r.firstName}! Here's your estimated price` : 'Thanks! Your request is in'}</p>
-        {r ? (
+        <p className="calc-result__label"><Icon name="check" size={14} stroke={3} />{r ? `Thanks, ${r.firstName}! Your estimated price` : 'Thanks! Your request is in'}</p>
+        {r && (
           <>
             <p className="calc-result__price">{money(r.low)} <span>to</span> {money(r.high)}</p>
             <p className="calc-result__for">{r.project} · {r.size} · {r.finish} finishes · {layoutLabel(r.layout)}</p>
           </>
-        ) : (
-          <p className="calc-result__for">A HEX project manager will reach out shortly.</p>
         )}
         <div className="calc-steps">
           <h3>What happens next</h3>
           <ol>
-            <li><b>1</b><span><strong>We'll call or text you shortly</strong>A HEX project manager reaches out to answer questions and book your visit.</span></li>
-            <li><b>2</b><span><strong>Free in-home consultation</strong>We measure, look at your plumbing, and walk through finishes with you.</span></li>
-            <li><b>3</b><span><strong>Fixed written quote</strong>Your exact price in writing. No pressure, no surprises.</span></li>
+            <li><b>1</b><span><strong>We'll call or text you shortly</strong></span></li>
+            <li><b>2</b><span><strong>Free in-home consultation</strong></span></li>
+            <li><b>3</b><span><strong>Fixed written quote</strong></span></li>
           </ol>
         </div>
-        <div className="calc-result__grid">
-          <div>
-            <h3>What this price includes</h3>
-            <ul className="calc-included">
-              {INCLUDED.map((i) => <li key={i}><Icon name="check" size={16} stroke={3} />{i}</li>)}
-            </ul>
-          </div>
-          <div className="calc-next">
-            <h3>Want to talk now?</h3>
-            <p>Call us and we'll walk you through your price and answer any questions.</p>
-            <a className="btn-cta btn-cta--full" href={PHONE_TEL}><Icon name="phone" size={20} />Call {PHONE_DISPLAY}</a>
-          </div>
-        </div>
-        <p className="calc-fine">This is an estimate based on typical Sacramento-area projects like yours, not a final quote. Your fixed price is confirmed after the free consultation.</p>
+        <a className="btn-cta btn-cta--full calc-ty-call" href={PHONE_TEL}><Icon name="phone" size={20} />Call {PHONE_DISPLAY}</a>
+        <p className="calc-fine">Estimate only. Your exact price is confirmed after a free in-home visit.</p>
       </div>
     </Shell>
   );
@@ -254,7 +238,6 @@ function Calculator() {
       {step === 1 && (
         <div className="lp2-step">
           <h2 className="lp2-q">What kind of bathroom project is it?</h2>
-          <p className="lp2-hint">Tap the closest match to continue. You can go back anytime.</p>
           <div className="photo-grid photo-grid--calc">
             {PROJECTS.map((p) => {
               const active = data.project === p.value;
@@ -266,7 +249,6 @@ function Calculator() {
                   </span>
                   <span className="photo-tile__body">
                     <strong>{p.value}</strong>
-                    <small>{p.desc}</small>
                   </span>
                 </button>
               );
@@ -278,7 +260,6 @@ function Calculator() {
       {step === 2 && (
         <div className="lp2-step calc-size-step">
           <h2 className="lp2-q">How big is the bathroom?</h2>
-          <p className="lp2-hint">Pick the layout closest to yours. A rough guess is fine.</p>
           <div className="plan-grid">
             {SIZES.map((s) => {
               const active = data.size === s.value;
@@ -302,7 +283,6 @@ function Calculator() {
       {step === 3 && (
         <div className="lp2-step lp2-narrow">
           <h2 className="lp2-q">What finish level are you after?</h2>
-          <p className="lp2-hint">This is the biggest driver of price.</p>
           <Options items={FINISHES} value={data.finish} onPick={pick('finish')} />
         </div>
       )}
@@ -310,7 +290,6 @@ function Calculator() {
       {step === 4 && (
         <div className="lp2-step lp2-narrow">
           <h2 className="lp2-q">Will anything move?</h2>
-          <p className="lp2-hint">Moving plumbing adds cost, keeping it in place saves money.</p>
           <Options items={LAYOUTS} value={data.layout} onPick={pick('layout')} />
         </div>
       )}
@@ -318,7 +297,6 @@ function Calculator() {
       {step === 5 && (
         <div className="lp2-step lp2-narrow">
           <h2 className="lp2-q">When would you like to start?</h2>
-          <p className="lp2-hint">Last question.</p>
           <Options items={TIMELINES} value={data.timeline} onPick={pick('timeline')} />
         </div>
       )}
@@ -326,10 +304,8 @@ function Calculator() {
       {step === 6 && (
         <form className="lp2-step lp2-narrow" onSubmit={submit} noValidate>
           <h2 className="lp2-q">Your price is ready!</h2>
-          <p className="lp2-hint">Enter your info and we'll show your price on the next screen.</p>
           <div className="calc-locked" aria-hidden="true">
             <span className="calc-locked__price">$••,••• <small>to</small> $••,•••</span>
-            <span className="calc-locked__for">{data.project} · {data.size} · {data.finish} finishes · {layoutLabel(data.layout)}</span>
           </div>
           <div className="name-row">
             <label className="field">

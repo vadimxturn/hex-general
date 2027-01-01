@@ -1212,3 +1212,5 @@ ul { list-style: none; margin: 0; padding: 0; }
 .calc-steps span { font-size: 14px; line-height: 1.5; color: var(--text); }
 .calc-steps strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
 @media (max-width: 768px) { .calc-locked__price { font-size: 24px; } }
+.calc-ty-call { margin-top: 24px; }
+.calc-steps li { align-items: center; }
