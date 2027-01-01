@@ -11,38 +11,40 @@
 //   4. Add the layout change cost.
 //   5. Round to the nearest $500.
 //
-// Starting point (Dec 2026): Sacramento-area market ranges for 2026. Replace with
-// HEX's real job numbers as they come in.
+// Numbers from HEX_Calculator_Pricing.xlsx (HEX's own pricing, Dec 2026).
+// Cosmetic Bathroom Refresh skips the layout step.
 
 export const ROUND_TO = 500;
 export const MIN_PRICE = 5000;
 
 export const PROJECTS = [
-  { value: 'Full Bathroom Remodel', desc: 'New shower or tub, vanity, flooring, lighting and fixtures.', img: '/images/lp2/full-remodel.webp', low: 22000, high: 32000, sizeWeight: 1 },
-  { value: 'Shower Remodel', desc: 'New tile, glass door, fixtures, niche or bench.', img: '/images/lp2/shower-remodel.webp', low: 11000, high: 17000, sizeWeight: 0.4 },
-  { value: 'Tub-to-Shower Conversion', desc: 'Swap the old tub for a walk-in shower.', img: '/images/lp2/tub-to-shower.webp', low: 10000, high: 16000, sizeWeight: 0.4 },
-  { value: 'Bathtub Replacement', desc: 'New soaking, freestanding or built-in tub.', img: '/images/lp2/bathtub.webp', low: 6500, high: 11000, sizeWeight: 0.3 },
-  { value: 'Cosmetic Bathroom Refresh', desc: 'Same layout: new vanity, counters, paint, lighting.', img: '/images/lp2/cosmetic.webp', low: 7000, high: 12000, sizeWeight: 0.8 },
-  { value: 'Accessible Bathroom Remodel', desc: 'Curbless shower, grab bars, slip-resistant floors.', img: '/images/lp2/accessible.webp', low: 14000, high: 24000, sizeWeight: 0.8 },
+  { value: 'Full Bathroom Remodel', desc: 'Replace everything: shower or tub, vanity, toilet, floor, lights and paint.', img: '/images/lp2/full-remodel.webp', low: 21000, high: 28000, sizeWeight: 1 },
+  { value: 'Tub-to-Shower Conversion', desc: 'Replace your tub with a walk-in shower. Grab bars and a seat available. The rest of the bathroom stays.', img: '/images/lp2/tub-to-shower.webp', low: 13500, high: 18000, sizeWeight: 0.4 },
+  { value: 'Shower Remodel', desc: 'Replace the shower you have now: new tile, glass door and fixtures. The rest of the bathroom stays.', img: '/images/lp2/shower-remodel.webp', low: 13000, high: 18000, sizeWeight: 0.5 },
+  { value: 'Accessible Bathroom Remodel', desc: 'Full remodel for easier access: step-free shower, grab bars and slip-resistant floor.', img: '/images/lp2/accessible.webp', low: 24000, high: 33000, sizeWeight: 0.8 },
+  { value: 'Cosmetic Bathroom Refresh', desc: 'Keep your shower and tub. New vanity, countertop, paint and lights.', img: '/images/lp2/cosmetic.webp', low: 8000, high: 13000, sizeWeight: 0.8, skipLayout: true },
 ];
 
 export const SIZES = [
-  { value: 'Small hall or guest bath', desc: 'About 5 x 8 ft or less', factor: 0.85 },
-  { value: 'Standard full bath', desc: 'About 5 x 10 ft', factor: 1 },
-  { value: 'Primary bathroom', desc: 'About 8 x 12 ft, double vanity', factor: 1.3 },
-  { value: 'Large primary suite', desc: 'Over 120 sq ft, separate tub and shower', factor: 1.6 },
+  { value: 'Small hall or guest bath', desc: 'About 5 x 8 ft or smaller, with one sink', factor: 0.85 },
+  { value: 'Standard full bath', desc: 'About 5 x 10 ft, a little bigger than most hall baths', factor: 1 },
+  { value: 'Primary bathroom', desc: 'Your main (master) bathroom, about 8 x 12 ft with two sinks', factor: 1.4 },
+  { value: 'Large primary suite', desc: 'Bigger than 10 x 12 ft, with a separate tub and shower', factor: 1.75 },
 ];
 
 export const FINISHES = [
-  { value: 'Essential', desc: 'Clean, durable builder-grade tile and fixtures', factor: 0.85 },
-  { value: 'Mid-range', desc: 'Porcelain tile, quartz top, frameless glass. Most popular', factor: 1 },
-  { value: 'Premium', desc: 'Designer tile, custom vanity, high-end fixtures', factor: 1.35 },
+  { value: 'Essential', desc: 'Basic tile, a ready-made vanity and a sliding glass door', factor: 0.85 },
+  { value: 'Mid-range', desc: 'Porcelain tile, quartz countertop and frameless glass. Most popular', factor: 1 },
+  { value: 'Premium', desc: 'Designer tile, a custom-built vanity and high-end fixtures', factor: 1.4 },
 ];
 
+// Cosmetic Bathroom Refresh skips this step and adds $0 (see skipLayout above).
+export const SAME_LAYOUT = 'Keep the same layout';
 export const LAYOUTS = [
-  { value: 'Keep the same layout', desc: 'Shower, toilet and vanity stay where they are', low: 0, high: 0 },
-  { value: 'Move things around', desc: 'Relocate the shower, toilet or vanity', low: 3000, high: 6500 },
-  { value: 'Not sure yet', desc: 'We will figure it out together', low: 0, high: 3000 },
+  { value: SAME_LAYOUT, desc: 'The shower, toilet and sink stay where they are', low: 0, high: 0 },
+  { value: 'Move things around', desc: 'Move the shower, toilet or sink to a new spot. The walls stay.', low: 3500, high: 7500 },
+  { value: 'Move walls or make it bigger', desc: 'Move or remove a wall, or use space from a closet or bedroom', low: 12000, high: 18000 },
+  { value: 'Not sure yet', desc: 'We will figure it out together', low: 0, high: 3500 },
 ];
 
 export const TIMELINES = ['As soon as possible', 'Within 1-3 months', 'In 3-6 months', 'Just researching prices'];
