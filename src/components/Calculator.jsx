@@ -226,10 +226,26 @@ function Calculator() {
       )}
 
       {step === 2 && (
-        <div className="lp2-step lp2-narrow">
+        <div className="lp2-step calc-size-step">
           <h2 className="lp2-q">How big is the bathroom?</h2>
-          <p className="lp2-hint">A rough guess is fine.</p>
-          <Options items={SIZES} value={data.size} onPick={pick('size')} />
+          <p className="lp2-hint">Pick the layout closest to yours. A rough guess is fine.</p>
+          <div className="plan-grid">
+            {SIZES.map((s) => {
+              const active = data.size === s.value;
+              return (
+                <button type="button" key={s.value} className={`photo-tile plan-tile${active ? ' photo-tile--active' : ''}`} aria-pressed={active} onClick={() => pick('size')(s.value)}>
+                  <span className="plan-tile__img">
+                    <img src={s.img} alt={`Floor plan: ${s.value}`} loading="eager" width="800" height="600" />
+                    {active && <span className="photo-tile__check"><Icon name="check" size={16} stroke={3} /></span>}
+                  </span>
+                  <span className="photo-tile__body">
+                    <strong>{s.value}</strong>
+                    <small>{s.desc}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 

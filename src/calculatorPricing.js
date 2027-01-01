@@ -26,10 +26,10 @@ export const PROJECTS = [
 ];
 
 export const SIZES = [
-  { value: 'Small hall or guest bath', desc: 'About 5 x 8 ft or smaller, with one sink', factor: 0.85 },
-  { value: 'Standard full bath', desc: 'About 5 x 10 ft, a little bigger than most hall baths', factor: 1 },
-  { value: 'Primary bathroom', desc: 'Your main (master) bathroom, about 8 x 12 ft with two sinks', factor: 1.4 },
-  { value: 'Large primary suite', desc: 'Bigger than 10 x 12 ft, with a separate tub and shower', factor: 1.75 },
+  { value: 'Small hall or guest bath', img: '/images/calculator/size-guest.webp', desc: 'About 5 x 8 ft or smaller, with one sink', factor: 0.85 },
+  { value: 'Standard full bath', img: '/images/calculator/size-standard.webp', desc: 'About 5 x 10 ft, a little bigger than most hall baths', factor: 1 },
+  { value: 'Primary bathroom', img: '/images/calculator/size-primary.webp', desc: 'Your main (master) bathroom, about 8 x 12 ft with two sinks', factor: 1.4 },
+  { value: 'Large primary suite', img: '/images/calculator/size-large-suite.webp', desc: 'Bigger than 10 x 12 ft, with a separate tub and shower', factor: 1.75 },
 ];
 
 export const FINISHES = [
